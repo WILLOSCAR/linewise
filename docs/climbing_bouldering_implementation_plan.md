@@ -165,6 +165,8 @@ git diff --check
 
 The executable specification targets are used because the currently selected Command Line Tools installation does not expose the full Xcode test runtime. They exercise only public module interfaces and exit nonzero on a violated expectation.
 
+On CLT, run them through `scripts/run-specs.sh release` rather than bare `swift run`: the macOS 27 SDK that current Command Line Tools ship turns SwiftUI's `@State`/`@Binding` into macros backed by a `SwiftUIMacros` plugin that exists only inside full Xcode, so the Apple adapter suite fails to compile against the default SDK. The script (and `scripts/_sdk_pin.sh`, which `verify-apple-surfaces.sh` also sources) pins `SDKROOT` to the newest installed macOS 26.x SDK where they remain ordinary property wrappers, and does nothing under full Xcode or when `SDKROOT` is already set. Domain, Application, AI, and the demo do not import SwiftUI and are unaffected either way.
+
 Current baseline: 118 Domain + 51 Application + 55 Apple adapter + 17 AI adapter behaviors = 241 passing specifications in both Debug and Release, plus the end-to-end command-line demo.
 
 Each suite derives its total from the specifications it ran rather than a hardcoded constant, so a removed or skipped specification lowers the count instead of silently reporting the old number.

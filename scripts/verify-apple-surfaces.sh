@@ -16,10 +16,17 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
-SDK=$(xcrun --sdk macosx --show-sdk-path)
+# Pin SDKROOT on Command Line Tools (the macOS 27 SDK's SwiftUI macros need a
+# plugin that ships only in full Xcode); see _sdk_pin.sh for the full rationale.
+# shellcheck source=scripts/_sdk_pin.sh
+source "$(dirname "$0")/_sdk_pin.sh"
+
+SDK="${SDKROOT:-$(xcrun --sdk macosx --show-sdk-path)}"
 FRAMEWORKS="$SDK/System/iOSSupport/System/Library/Frameworks"
 SWIFT_LIBS="$SDK/System/iOSSupport/usr/lib/swift"
 status=0
+
+echo "Using SDK: $SDK"
 
 if [ ! -d "$FRAMEWORKS" ]; then
   echo "SKIP: no Catalyst iOSSupport in $SDK — cannot compile the os(iOS) code here."

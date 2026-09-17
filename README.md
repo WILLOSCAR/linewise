@@ -89,6 +89,13 @@ swift run linewise-demo
 
 Run the same checks with `-c release` before shipping a branch.
 
+On a Command Line Tools installation whose default SDK is macOS 27, plain `swift build` fails compiling the SwiftUI surfaces: that SDK turns `@State`/`@Binding` into macros backed by a `SwiftUIMacros` plugin that ships only inside full Xcode. The repo scripts pin `SDKROOT` to the newest installed macOS 26.x SDK (where they are still ordinary property wrappers) and leave it untouched under full Xcode, so prefer them on CLT:
+
+```sh
+scripts/run-specs.sh release     # all four suites, Debug + Release, plus the demo
+scripts/verify-apple-surfaces.sh # the four Apple compile stages in Section below
+```
+
 The current executable-spec baseline is 241 passing behaviors in both Debug and Release: Domain 118, Application 51, Apple adapters 55, and AI adapters 17. The command-line demo additionally exercises a two-visit manual-to-learning loop.
 
 Each suite derives its reported total from the specifications it actually ran, so removing one lowers the count. That is deliberate: the Apple and AI runners previously printed a fixed block of `PASS:` lines and summed hardcoded per-suite integers, which made a green suite unfalsifiable.
