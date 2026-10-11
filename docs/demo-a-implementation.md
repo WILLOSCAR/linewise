@@ -1,5 +1,7 @@
 # Demo A：原生单点轮廓实现与验收
 
+> 历史证据边界：本文件记录 2026-10-05 的代码与验收状态。当前需求以 [PRD v2.1](linewise_prd_v2_0.md) 和 [路线图](roadmap.md) 为准；本轮新增规则尚不构成实现或验收证据。
+
 更新：2026-10-05。契约为 [PRD v2.0](linewise_prd_v2_0.md) FR-70–73，任务为 [#12](https://github.com/WILLOSCAR/linewise/issues/12)。本次从 `95a8522` 开始；Demo A 的真机和馆访退出标准仍待完成。
 
 ## 本次 PRD 梳理

@@ -11,7 +11,7 @@
 - [ADR 2: expanded product vision](0002-linewise-expanded-product-vision.md).
 - [ADR 3: canonical P0 domain model](0003-canonical-p0-domain-model-and-terms.md).
 
-These preserve the earlier direction; active requirements are in [PRD v2.0](../linewise_prd_v2_0.md).
+These preserve the earlier direction; active requirements are in [PRD v2.1](../linewise_prd_v2_0.md).
 
 ## Writing a decision
 

@@ -2,14 +2,16 @@
 
 Date: 2026-10-03
 
+Clarified 2026-10-12: [PRD v2.1](../linewise_prd_v2_0.md) owns current behavior and acceptance. Simulation is explicitly two-dimensional with no centimetre gap; sequence revisions preserve fall history. The original prototype figures below are historical candidate-screening evidence, not ground-truth accuracy or iPhone validation.
+
 ## Decision
 
 LineWise leads with line reading and movement simulation, and keeps the memory loop (log, reminder, check) as where they land. The line-first spotlight model from ADR 4 stays.
 
-- Line reading runs on the phone with one lightweight model: Apple's Core ML conversion of SAM 2.1 Tiny (79.7 MB, Apache 2.0, iOS 17+). It is downloaded the first time the user reads a line. Models over 100 MB, cloud inference and accounts are out of scope.
+- Line reading runs on the phone with one lightweight model: Apple's Core ML conversion of SAM 2.1 Tiny (about 80 MB, Apache 2.0; iOS 17 is a support target pending device validation). Download starts only after the user explicitly requests it. Models over 100 MB, cloud inference and accounts are out of scope.
 - The primary flow segments the whole wall first, then lets the user pick a colour by tapping one hold. Single-tap segmentation is the fallback, and the manual circle is the last resort.
-- Hold shapes are stored as normalised polygons on the wall. A line's holds reference them. Lines without a polygon keep drawing circles.
-- Simulation uses the user's height and arm span (leg ratio optional). It may show reach limits but never scores or judges whether a route is climbable. Weight is not collected.
+- Wall scan candidates carry normalised polygons. A line keeps its own hold geometry snapshot and optional candidate source, so rescanning the wall cannot overwrite an existing line. Holds without a polygon keep drawing circles.
+- Simulation uses the user's height and arm span (leg ratio optional). It may show whether the current illustration connects to a selected target; it does not show real-world reach limits or centimetre distances, and never scores or judges whether a route is climbable. Weight is not collected.
 - The September feature freeze is lifted. Field validation runs with every demo instead of gating all work.
 
 ## Context
