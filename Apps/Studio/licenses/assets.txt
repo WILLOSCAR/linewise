@@ -1,0 +1,9 @@
+Wall photography and training annotations © Tomáš Sláma
+Indoor Climbing Gym Hold And Route Segmentation (Kaggle, v4)
+https://www.kaggle.com/datasets/tomasslama/indoor-climbing-gym-hold-segmentation
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Resized, EXIF-oriented, JPEG re-encoded samples under the same license:
+slate = bh/0689.jpg · quartz = bh-phone/126.jpg · chalk = sm/650.jpg · cave = bh/0074.jpg
+The packaged Linewise hold segmentation weights (trained using the above masks,
+initialized with torchvision MobileNetV3 Small) are provided under CC BY-SA 4.0.
+Original images were captured at Boulderhaus and Smíchoff. No gym endorsement.

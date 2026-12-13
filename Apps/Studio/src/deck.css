@@ -1,0 +1,521 @@
+/* At the wall: one surface for aiming and playing. The selected step
+   stays near the photo; logging and correction share the thumb row. */
+.tabs button svg,
+.palette .all-mark {
+  display: none;
+}
+.route-name {
+  display: contents;
+}
+.route-name small {
+  display: none;
+}
+@media (max-width: 840px) and (min-height: 531px) {
+  .app {
+    --wall-space: clamp(208px, min(59dvh, var(--available) - 412px), 714px);
+  }
+  .app:not(.expanded) main.play:not(.adjusting, .comparing) .viewer {
+    height: calc(var(--wall-space) + 59px);
+    border-radius: 0;
+  }
+  .app:not(.expanded) .play:not(.adjusting, .comparing) aside {
+    --pad: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: row;
+    align-content: start;
+    align-items: center;
+  }
+  .play:not(.adjusting, .comparing) aside > * {
+    grid-column: 1/-1;
+  }
+  .play:not(.adjusting, .comparing) .line-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 6px;
+    min-height: 51px;
+    padding: 4px var(--pad);
+    border-top: 1px solid #ffffff09;
+    background: radial-gradient(
+      ellipse at 0 0,
+      color-mix(in srgb, var(--route) 7%, transparent),
+      transparent 67%
+    );
+  }
+  .play:not(.adjusting, .comparing) .headline {
+    display: contents;
+  }
+  .play:not(.adjusting, .comparing) .headline .title {
+    gap: 6px;
+    justify-content: flex-start;
+    white-space: nowrap;
+    height: 42px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .play:not(.adjusting, .comparing) .headline .title h1 {
+    font-size: 18px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .play:not(.adjusting, .comparing) .headline .title svg {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .headline .row {
+    grid-area: 1/3;
+    margin-right: -4px;
+  }
+  .play:not(.adjusting, .comparing) .headline .row .icon {
+    width: 34px;
+    height: 40px;
+  }
+  .play:not(.adjusting, .comparing) .metadata {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .palette {
+    grid-area: 1/2;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .play:not(.adjusting, .comparing) .palette .all {
+    width: 32px;
+    height: 40px;
+    display: flex;
+    padding: 0 3px;
+    justify-content: center;
+  }
+  .play:not(.adjusting, .comparing) .palette .all > :not(.all-mark) {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .palette .all .all-mark {
+    display: block;
+  }
+  .play:not(.adjusting, .comparing) .palette button:nth-of-type(n):not(.all) {
+    width: 33px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .play:not(.adjusting, .comparing) .plan-tools {
+    padding: 0 var(--pad) 8px;
+    min-height: 44px;
+  }
+  .play:not(.adjusting, .comparing) .mobile-cue {
+    min-height: 82px;
+    padding-block: 4px;
+    margin-inline: var(--pad);
+  }
+  .play:not(.adjusting, .comparing) .mobile-cue p {
+    line-height: 1.3;
+  }
+  .play:not(.adjusting, .comparing) .tabs {
+    order: 2;
+    border: none;
+    padding: 0 0 0 var(--pad);
+    justify-content: flex-start;
+    height: 48px;
+    align-items: center;
+  }
+  .app .play:not(.adjusting, .comparing, .pending-attempt) aside > .tabs {
+    grid-column: 1;
+  }
+  .app .play:not(.adjusting, .comparing, .pending-attempt) aside > .session {
+    grid-column: 2;
+  }
+  .play:not(.adjusting, .comparing) .tabs:after {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .tabs button:first-child {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .tabs button {
+    height: 40px;
+    gap: 5px;
+    padding: 0 5px;
+    justify-content: center;
+    font-weight: 540;
+    color: #cdd2d4;
+    font-size: 12px;
+  }
+  .play:not(.adjusting, .comparing) .tabs button svg {
+    display: inline-block;
+    color: #a4aeb2;
+  }
+  .play:not(.adjusting, .comparing) .session {
+    height: 48px;
+    order: 2;
+    gap: 10px;
+    padding-left: 8px;
+    padding-right: var(--pad);
+  }
+  .play:not(.adjusting, .comparing) .session .counts {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .play:not(.adjusting, .comparing) .session .counts svg {
+    width: 14px;
+  }
+  .play:not(.adjusting, .comparing) .session .record {
+    gap: 4px;
+    padding-inline: 11px;
+    height: 36px;
+  }
+  .play:not(.adjusting, .comparing) .session .record {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .play:not(.adjusting, .comparing) .session .record svg {
+    width: 14px;
+  }
+  .play:not(.adjusting, .comparing) .route-name {
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    gap: 2px;
+  }
+  .play:not(.adjusting, .comparing) .route-name small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.15px;
+    color: var(--dim);
+    line-height: 1.1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .play:not(.adjusting, .comparing) .headline .swatch {
+    height: 26px;
+    width: 7px;
+  }
+  .play:not(.adjusting, .comparing) .headline .title h1 {
+    line-height: 1.15;
+  }
+  .play:not(.adjusting, .comparing) .narrow-strip {
+    width: 100%;
+    min-width: 0;
+    order: 1;
+    padding: 7px var(--pad) 0;
+    margin: 0;
+  }
+  .play:not(.adjusting, .comparing) .poses {
+    gap: 5px;
+  }
+  .play:not(.adjusting, .comparing) .poses button {
+    height: 56px;
+    flex-basis: 53px;
+    border-radius: 11px;
+  }
+  .play:not(.adjusting, .comparing) .poses button .pose-mark {
+    height: 31px;
+    width: 31px;
+    margin: 7px 0 3px;
+  }
+  .play:not(.adjusting, .comparing) .poses button:not(.here) {
+    background: #ffffff06;
+    border-color: #ffffff06;
+  }
+  .play:not(.adjusting, .comparing) .poses button.here {
+    background: var(--green);
+  }
+  .play:not(.adjusting, .comparing) .poses button span {
+    font-size: 11px;
+  }
+  .play:not(.adjusting, .comparing) .moves {
+    margin-top: 16px;
+  }
+  /* Keep a finger on the same photo coordinate as the neural pass completes. */
+  .app:not(.expanded) .loading.aim-scan {
+    padding: 0;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .app:not(.expanded) .aim-scan .read-photo {
+    width: 100%;
+    height: var(--wall-space);
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 0;
+    animation: none;
+  }
+  .app:not(.expanded) .aim-scan .scan-copy {
+    width: 100%;
+    max-width: 480px;
+    padding-inline: 20px;
+    margin-top: 16px;
+  }
+  .app .aim-scan .scan-tag {
+    left: 15px;
+    top: 12px;
+  }
+  .app .aim-scan .focus-frame {
+    inset: 8px;
+  }
+  .app .aim-scan .read-photo img {
+    background: #121719;
+  }
+}
+@media (max-width: 370px) and (min-height: 531px) {
+  .app:not(.expanded) .play:not(.adjusting, .comparing) aside {
+    --pad: 10px;
+  }
+  .play:not(.adjusting, .comparing) .headline .title h1 {
+    font-size: 16px;
+  }
+  .play:not(.adjusting, .comparing) .tabs button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .play:not(.adjusting, .comparing) .tabs button svg {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .session .counts svg:not(.on),
+  .play:not(.adjusting, .comparing) .session .record svg {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .session {
+    padding-left: 3px;
+  }
+}
+@media (max-width: 840px) and (max-height: 660px) and (min-height: 531px) {
+  .app {
+    --wall-space: max(196px, var(--available) - 348px);
+  }
+  .play:not(.adjusting, .comparing) .narrow-strip {
+    order: 3;
+    padding-top: 15px;
+  }
+  .play:not(.adjusting, .comparing) .mobile-cue {
+    min-height: 78px;
+  }
+  .play:not(.adjusting, .comparing) .line-head {
+    min-height: 46px;
+    padding-block: 2px;
+  }
+  .play:not(.adjusting, .comparing) .plan-tools {
+    min-height: 40px;
+    padding-bottom: 5px;
+  }
+}
+
+/* Opening positions use the actual textured holds. The loop uses the same
+   contact groups on narrow screens and in the desktop action list. */
+.entry {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  justify-content: space-around;
+  flex: 1;
+  min-width: 0;
+}
+.entry-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 660;
+  padding-right: 8px;
+  border-right: 1px solid #ffffff14;
+}
+.move-body .entry-label {
+  display: none;
+}
+.entry-grip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  height: 68px;
+  max-width: 84px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--txt);
+  animation: pop-hold 0.21s var(--ease-out) both;
+}
+.entry-grip small {
+  font-size: 11px;
+  line-height: 1.18;
+}
+.entry-grip:nth-child(3) {
+  animation-delay: 45ms;
+}
+.entry-grip:nth-child(4) {
+  animation-delay: 90ms;
+}
+.entry-grip:nth-child(5) {
+  animation-delay: 135ms;
+}
+.entry-grip .grip-photo,
+.entry-grip.ground span {
+  height: 43px;
+  width: min(100%, 47px);
+  border-radius: 10px;
+}
+.entry-grip.ground {
+  color: #c5c9c7;
+}
+.entry-grip.ground span {
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  background: #ffffff08;
+}
+.entry-grip.ground svg {
+  height: 17px;
+}
+.entry button:hover,
+.entry button:focus-visible {
+  background: #ffffff0c;
+  color: var(--green);
+}
+@keyframes pop-hold {
+  from {
+    opacity: 0.54;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry-grip {
+    animation: none;
+  }
+}
+@media (max-width: 360px) {
+  .entry {
+    gap: 3px;
+  }
+  .entry-grip .grip-photo,
+  .entry-grip.ground span {
+    width: min(100%, 40px);
+    height: 37px;
+  }
+  .entry-label {
+    padding-right: 5px;
+  }
+  .entry-label svg {
+    display: none;
+  }
+}
+@media (max-width: 840px) and (min-height: 531px) and (max-height: 708px) {
+  .play:not(.adjusting, .comparing) .line-head {
+    min-height: 45px;
+    padding-block: 2px;
+  }
+  .play:not(.adjusting, .comparing) .plan-tools {
+    padding-bottom: 5px;
+    min-height: 41px;
+  }
+  .app:not(.expanded) .play:not(.adjusting, .comparing) aside {
+    --pad: 11px;
+  }
+  .play:not(.adjusting, .comparing) .mobile-cue {
+    min-height: 78px;
+    padding-block: 3px;
+  }
+  .play:not(.adjusting, .comparing) .session {
+    height: 45px;
+  }
+}
+@media (max-width: 840px) and (min-height: 531px) {
+  .app {
+    --aim-space: clamp(224px, min(68dvh, var(--available) - 307px), 800px);
+  }
+  .app:not(.expanded) main.play:not(.adjusting, .comparing) .viewer:has(.finding) {
+    height: calc(var(--aim-space) + 59px);
+  }
+  .app:not(.expanded) .aim-scan .read-photo {
+    height: var(--aim-space);
+  }
+  .app:not(.expanded) main.play:has(.finding) .plan-tools {
+    order: 4;
+    padding-top: 10px;
+  }
+  .app:not(.expanded) main.play:has(.finding) .narrow-strip {
+    order: 5;
+  }
+  .app:not(.expanded) main.play:has(.finding) .explain {
+    order: 5;
+  }
+  .app:not(.expanded) main.play:has(.finding) .moves {
+    order: 6;
+  }
+  .app .finder-hint {
+    left: calc(50% + 12px);
+    bottom: 14px;
+  }
+}
+@media (max-width: 840px) and (max-height: 710px) and (min-height: 531px) {
+  .app {
+    --aim-space: clamp(222px, min(65dvh, var(--available) - 296px), 520px);
+  }
+}
+@media (max-width: 840px) and (min-height: 531px) {
+  .app .play.pending-attempt:not(.adjusting, .comparing) .session {
+    order: 2;
+    padding-inline: var(--pad);
+  }
+  .app .play.pending-attempt:not(.adjusting, .comparing) .tabs {
+    order: 3;
+  }
+}
+@media (max-width: 840px) and (min-height: 711px) {
+  .app:not(.expanded) main.play:not(.adjusting, .comparing) .viewer:has(.finding.landscape-wall) {
+    height: calc(var(--wall-space) + 59px);
+  }
+  .app:not(.expanded) .aim-scan .read-photo.landscape-wall {
+    height: var(--wall-space);
+  }
+  .app:not(.expanded) main.play:has(.finding.landscape-wall) .plan-tools {
+    order: 0;
+    padding-top: 0;
+  }
+  .app:not(.expanded) main.play:has(.finding.landscape-wall) .narrow-strip {
+    order: 1;
+  }
+}
+/* The filled flag conveys a send even on a long personal log. Read the
+   complete status to screen readers, and keep the logging control stable. */
+@media (max-width: 436px) and (min-height: 531px) {
+  .play:not(.adjusting, .comparing) .session .sent-label {
+    display: none;
+  }
+  .play:not(.adjusting, .comparing) .session .counts svg.on {
+    color: var(--green);
+    width: 13px;
+  }
+  .play:not(.adjusting, .comparing) .tabs button {
+    flex-shrink: 0;
+  }
+  .play:not(.adjusting, .comparing) .tabs {
+    gap: 1px;
+  }
+  .play:not(.adjusting, .comparing) .session .counts {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (max-width: 336px) and (min-height: 531px) {
+  .play:not(.adjusting, .comparing) .session .record {
+    padding-inline: 7px;
+  }
+  .play:not(.adjusting, .comparing) .session {
+    gap: 6px;
+  }
+  .play:not(.adjusting, .comparing) .tabs button {
+    padding-inline: 3px;
+  }
+}

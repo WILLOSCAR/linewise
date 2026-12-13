@@ -49,7 +49,17 @@ echo "==> 2/4  iOS via Catalyst triple (os(iOS) code: capture surfaces, WatchCon
 if swift build --triple x86_64-apple-ios18.0-macabi \
   -Xswiftc -F -Xswiftc "$FRAMEWORKS" \
   -Xswiftc -I -Xswiftc "$SWIFT_LIBS"; then
-  echo "    ok"
+  # SwiftPM builds the libraries but the composition root is an Xcode source.
+  # Swift Build and the older llbuild backend expose different module paths.
+  BIN=$(swift build --triple x86_64-apple-ios18.0-macabi --show-bin-path)
+  if swiftc -target x86_64-apple-ios18.0-macabi -sdk "$SDK" \
+    -F "$FRAMEWORKS" -I "$SWIFT_LIBS" -I "$BIN-maccatalyst" -I "$BIN/Modules" -I "$BIN" \
+    -parse-as-library -typecheck Apps/iPhone/*.swift; then
+    echo "    ok (including the iPhone entry point)"
+  else
+    echo "    FAILED — iPhone entry point"
+    status=1
+  fi
 else
   echo "    FAILED"
   status=1

@@ -76,12 +76,24 @@
       WindowGroup {
         switch startup {
         case .ready(let experience, let sync, let mediaLibrary, let routeReadProvider):
-          LineWisePhoneExperienceHostView(
+          let journal = LineWisePhoneExperienceHostView(
             experienceModel: experience,
             syncModel: sync,
             routeMediaLibrary: mediaLibrary,
             routeMediaReadProvider: routeReadProvider
           )
+          if #available(iOS 17.0, *),
+            let page = Bundle.main.url(forResource: "Linewise", withExtension: "html", subdirectory: "dist")
+          {
+            TabView {
+              LineWiseStudioView(page: page, model: experience)
+                .tabItem { Label("岩墙", systemImage: "viewfinder") }
+              journal.tabItem { Label("训练日志", systemImage: "book.closed") }
+            }
+            .onAppear { sync.activate() }
+          } else {
+            journal
+          }
         case .degraded(let reason):
           LineWiseStartupFailureView(reason: reason)
         }

@@ -2,7 +2,9 @@
 
 Date: 2026-09-03
 
-Status: End-to-end implementation foundation present; command-line behavior verification is active at 241 specifications; a 62-finding review pass is closed; `scripts/verify-apple-surfaces.sh` compiles the `os(iOS)` surfaces, the `os(watchOS)` SwiftUI branches, and all but two APIs of the HealthKit recorder; real-device and real-gym evidence remains open.
+Status: End-to-end implementation foundation present; command-line behavior verification is active at 244 specifications; a 62-finding review pass is closed; `scripts/verify-apple-surfaces.sh` compiles the `os(iOS)` surfaces, the `os(watchOS)` SwiftUI branches, and all but two APIs of the HealthKit recorder; real-device and real-gym evidence remains open.
+
+The [December photo-to-Beta demo](linewise_studio_demo.md) adds an offline browser and iPhone workspace. It includes editable 2D plans, 3D rehearsal with illustrative depth, and locally rendered media. Its [acceptance checks](linewise_demo_acceptance.md) and [model evaluation](../Apps/Studio/vision/README.md) are tracked separately from the signed-device and gym visit gates.
 
 Product: LineWise / 线感
 
@@ -167,7 +169,7 @@ The executable specification targets are used because the currently selected Com
 
 On CLT, run them through `scripts/run-specs.sh release` rather than bare `swift run`: the macOS 27 SDK that current Command Line Tools ship turns SwiftUI's `@State`/`@Binding` into macros backed by a `SwiftUIMacros` plugin that exists only inside full Xcode, so the Apple adapter suite fails to compile against the default SDK. The script (and `scripts/_sdk_pin.sh`, which `verify-apple-surfaces.sh` also sources) pins `SDKROOT` to the newest installed macOS 26.x SDK where they remain ordinary property wrappers, and does nothing under full Xcode or when `SDKROOT` is already set. Domain, Application, AI, and the demo do not import SwiftUI and are unaffected either way.
 
-Current baseline: 118 Domain + 51 Application + 55 Apple adapter + 17 AI adapter behaviors = 241 passing specifications in both Debug and Release, plus the end-to-end command-line demo.
+Current baseline: 118 Domain + 51 Application + 58 Apple adapter + 17 AI adapter behaviors = 244 passing specifications in both Debug and Release, plus the end-to-end command-line demo.
 
 Each suite derives its total from the specifications it ran rather than a hardcoded constant, so a removed or skipped specification lowers the count instead of silently reporting the old number.
 

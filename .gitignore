@@ -18,3 +18,9 @@ xcuserdata/
 .env
 .env.*
 !.env.example
+
+# LineWise route studio
+Apps/Studio/node_modules/
+Apps/Studio/dist/Linewise.html
+Apps/Studio/**/__pycache__/
+Apps/Studio/dist/preview/

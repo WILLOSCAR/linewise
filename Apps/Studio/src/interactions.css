@@ -1,0 +1,963 @@
+/* Rhythm in milliseconds is installed from kinetics.ts before first paint. */
+:root {
+  --ease-out: cubic-bezier(0.18, 0.83, 0.2, 1);
+  --ease-shift: cubic-bezier(0.22, 0.68, 0.12, 1);
+  --edge-soft: #ffffff16;
+  --edge-touch: #ffffff36;
+  --accent-tint: #c5fb5e14;
+  --radius-control: 12px;
+  --radius-tray: 18px;
+  --radius-sheet: 24px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --elevation: 0 12px 38px #03070942;
+}
+button {
+  transition:
+    color var(--time-micro),
+    background-color var(--time-micro),
+    border-color var(--time-micro),
+    transform var(--time-press) var(--ease-out),
+    box-shadow var(--time-micro);
+}
+button:disabled {
+  transform: none;
+  pointer-events: auto;
+  cursor: not-allowed;
+}
+button:focus-visible {
+  outline-offset: 2px;
+}
+:is(.new, .album, .soft, .primary) {
+  border-radius: var(--radius-control);
+}
+:is(dialog, .grip-card, .layer-menu, .speed-menu) {
+  box-shadow: var(--elevation);
+}
+.modal-top h2:focus {
+  outline: none;
+}
+.sheet-grab,
+.wall-picker .brand {
+  display: none;
+}
+.wall-name {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+.wall-picker .brand b:before {
+  content: 'Linewise';
+}
+dialog::backdrop {
+  animation: dim var(--time-surface) both;
+}
+dialog[data-state='leaving'] {
+  pointer-events: none;
+}
+dialog[data-state='leaving']::backdrop {
+  animation: dim-out var(--time-release) ease-out both;
+}
+@keyframes dim-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.986);
+  }
+}
+@keyframes rail-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes detail-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+.shelf article {
+  animation: card-arrive var(--time-surface) calc(38ms * var(--order)) var(--ease-out) backwards;
+}
+.library {
+  animation: rail-enter var(--time-surface) var(--ease-out) backwards;
+}
+.app > main > aside {
+  animation: detail-enter var(--time-surface) var(--ease-out) backwards;
+}
+@media (hover: hover) {
+  .tile .thumbnail {
+    transition: transform var(--time-shared) var(--ease-out);
+  }
+  .tile:hover .thumbnail {
+    transform: scale(1.024);
+  }
+  header button:not(.new):hover {
+    background-color: #ffffff0d;
+    color: var(--txt);
+  }
+  header button.chosen:hover {
+    color: var(--green);
+  }
+  .primary.new:hover {
+    box-shadow:
+      0 3px 20px #c5fb5e23,
+      inset 0 1px #fff6;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(linewise-photo) {
+  animation-duration: var(--time-shared);
+  animation-timing-function: var(--ease-shift);
+  overflow: hidden;
+  border-radius: var(--radius-tray);
+}
+::view-transition-image-pair(linewise-photo) {
+  isolation: isolate;
+}
+::view-transition-old(linewise-photo),
+::view-transition-new(linewise-photo) {
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+::view-transition-old(linewise-photo) {
+  animation: linewise-photo-out var(--time-shared) both;
+}
+::view-transition-new(linewise-photo) {
+  animation: linewise-photo-in var(--time-shared) both;
+}
+::view-transition-old(root) {
+  animation: dim-out var(--time-micro) both;
+}
+::view-transition-new(root) {
+  animation: dim var(--time-surface) both;
+}
+@keyframes linewise-photo-out {
+  0%,
+  33% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes linewise-photo-in {
+  from {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (max-width: 840px) {
+  dialog {
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    scroll-padding-top: 90px;
+    max-height: calc(100dvh - max(6dvh, env(safe-area-inset-top)));
+  }
+  dialog:before {
+    display: none;
+  }
+  dialog .modal-top {
+    position: sticky;
+    top: -14px;
+    z-index: 7;
+    padding: 24px 0 2px;
+    margin-top: -8px;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    background: inherit;
+  }
+  .sheet-grab {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: -6px 0 auto;
+    height: 32px;
+    touch-action: none;
+  }
+  .sheet-grab:before {
+    content: '';
+    width: 38px;
+    height: 4px;
+    background: #ffffff3f;
+    border-radius: 3px;
+    transition:
+      background-color var(--time-press),
+      width var(--time-press);
+  }
+  dialog[data-state='pulling'] .modal-top {
+    cursor: grabbing;
+  }
+  dialog[data-state='pulling'] .sheet-grab:before {
+    background: #ffffff85;
+    width: 46px;
+  }
+}
+@media (max-width: 840px) and (min-height: 531px) {
+  /* Two destinations to the left, two capture actions to the right.
+    The rail consumes the former header row, never overlaying a move. */
+  .app > header {
+    order: 3;
+    position: relative;
+    margin-top: auto;
+    height: calc(60px + env(safe-area-inset-bottom));
+    background: #111518;
+    border-top: 1px solid var(--edge-soft);
+    gap: var(--space-4);
+    padding: 6px max(var(--space-4), env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))
+      max(var(--space-4), env(safe-area-inset-left));
+    z-index: 4;
+  }
+  header > .brand {
+    display: none;
+  }
+  header nav {
+    margin: 0;
+    isolation: isolate;
+    flex: 1;
+    justify-content: space-around;
+    gap: 0;
+    position: relative;
+  }
+  header .right {
+    flex: 0.96;
+    gap: var(--space-3);
+    justify-content: space-evenly;
+  }
+  header nav button:first-child,
+  header nav button,
+  header .album {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font:
+      570 11px/1.15 -apple-system,
+      system-ui,
+      sans-serif;
+    height: 46px;
+    border: none;
+    min-width: 54px;
+    background: none;
+    padding: 0;
+    border-radius: 14px;
+    color: #aeb6b6;
+  }
+  header nav button.chosen {
+    color: var(--green);
+    background: none;
+  }
+  header nav button svg,
+  header .album svg {
+    width: 22px;
+    height: 22px;
+  }
+  header .album span {
+    display: inline;
+  }
+  header .new {
+    border-radius: var(--radius-tray);
+    min-width: 86px;
+    height: 44px;
+    flex: 1.55;
+    gap: 6px;
+    max-width: 150px;
+  }
+  header .new svg {
+    width: 20px;
+  }
+  header nav:after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 23px;
+    background: var(--edge-soft);
+    position: absolute;
+    right: -9px;
+  }
+  header nav:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -6px;
+    width: 24px;
+    height: 2px;
+    transform: translateX(-50%);
+    margin-left: 25%;
+    background: var(--green);
+    border-radius: 0 0 3px 3px;
+    transition: margin-left var(--time-focus) var(--ease-shift);
+    box-shadow: 0 0 12px #c5fb5e4a;
+  }
+  header nav[data-active='library']:before {
+    margin-left: 75%;
+  }
+  .app:not(.expanded) main {
+    padding-bottom: 0;
+  }
+  .app:not(.expanded) main .viewer {
+    margin: 0;
+    border-radius: 0 0 var(--radius-tray) var(--radius-tray);
+    border: 0;
+  }
+  .app:not(.expanded) main.play .viewer {
+    height: clamp(268px, min(54dvh, var(--available) - 441px), 710px);
+  }
+  .app .stage-top .wall-picker {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    border: none;
+    padding: 0;
+    height: auto;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+    filter: drop-shadow(0 1px 6px #000);
+    border-radius: 6px;
+  }
+  .wall-picker .wall-name > svg:first-child {
+    display: none;
+  }
+  .wall-picker .wall-name {
+    gap: 5px;
+    font-size: 11px;
+    color: #ffffffea;
+    margin-left: 3px;
+  }
+  .wall-picker .brand {
+    display: flex;
+    gap: var(--space-1);
+  }
+  .wall-picker .brand svg {
+    width: 29px;
+    height: 24px;
+  }
+  .wall-picker .brand b {
+    font-size: 23px;
+  }
+  .app .stage-top {
+    left: 15px;
+    right: 13px;
+    top: 12px;
+    align-items: flex-start;
+  }
+  .app .stage-bottom {
+    left: 15px;
+    right: 13px;
+    bottom: 12px;
+  }
+  .app .stage .tools {
+    right: 13px;
+    bottom: 12px;
+  }
+  .stage-top .wall-picker:before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: -15px -30px -14px -16px;
+    background: radial-gradient(ellipse at top left, #05090ce3, transparent 75%);
+    z-index: -1;
+  }
+  .library {
+    flex: 1 1 0;
+    padding-bottom: 20px;
+  }
+  .app .loading {
+    inset: env(safe-area-inset-top) 0 calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: 20px;
+  }
+  .app.expanded .loading {
+    bottom: env(safe-area-inset-bottom);
+  }
+  .toast {
+    top: calc(64px + env(safe-area-inset-top));
+  }
+}
+@media (max-width: 840px) and (min-height: 531px) and (max-height: 810px) {
+  .app:not(.expanded) main.play .viewer {
+    height: clamp(246px, min(54dvh, var(--available) - 406px), 465px);
+  }
+}
+@media (max-width: 355px) {
+  .app > header {
+    padding-inline: 10px;
+    gap: 12px;
+  }
+  header .right {
+    gap: 6px;
+  }
+  header .new {
+    min-width: 75px;
+    flex: 1.36;
+  }
+  .wall-picker .brand b {
+    font-size: 20px;
+  }
+  .wall-picker .brand svg {
+    width: 25px;
+    height: 22px;
+  }
+}
+/* Spatial preview is a temporary view of the same move and playback rate. */
+.study-button {
+  gap: 5px;
+  height: 36px;
+  min-width: 58px;
+  color: #dbefbf;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px #c5fb5e26;
+  background: linear-gradient(128deg, #c5fb5e10, #c5fb5e05);
+}
+.study-button b {
+  font: var(--sport);
+  font-size: 17px;
+}
+.study-button svg {
+  width: 17px;
+  height: 17px;
+  color: var(--green);
+}
+.study-button:hover {
+  background-color: #c5fb5e16;
+}
+.study-button:active svg {
+  transform: rotate(-12deg);
+}
+.plan-tools {
+  container-type: inline-size;
+}
+@container (max-width:335px) {
+  .plan-tools .variant button {
+    padding-inline: 9px;
+  }
+  .plan-tools .more-plan {
+    width: 26px;
+  }
+  .plan-tools .compare-button {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .plan-tools .study-button {
+    min-width: 49px;
+    gap: 4px;
+  }
+  .plan-tools .lead-title {
+    padding-inline: 5px;
+  }
+  .plan-tools .variant:has(.lead-title) button {
+    padding-inline: 4px;
+  }
+  .plan-tools:has(.lead-title) .study-button {
+    min-width: 35px;
+  }
+  .plan-tools:has(.lead-title) .study-button svg {
+    display: none;
+  }
+}
+@container (max-width:302px) {
+  .plan-tools .variant button {
+    padding-inline: 6px;
+  }
+  .plan-tools .more-plan {
+    width: 20px;
+  }
+  .plan-tools .compare-button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .plan-tools .study-button {
+    min-width: 46px;
+    gap: 3px;
+  }
+  .plan-tools:has(.lead-title) .compare-button svg {
+    display: none;
+  }
+}
+dialog.orbit {
+  width: min(620px, calc(100vw - 50px));
+  padding: 15px 20px 18px;
+  max-height: calc(100dvh - 30px);
+  background: #171c1f;
+}
+.orbit .modal-top {
+  margin-bottom: 11px;
+}
+.orbit h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.orbit h2:after {
+  content: '3D';
+  font: var(--sport);
+  font-size: 17px;
+  border-radius: 6px;
+  padding: 2px 7px 3px;
+  background: var(--green);
+  color: #152117;
+}
+.space-view {
+  isolation: isolate;
+  border: 1px solid #ffffff0e;
+  border-radius: var(--radius-tray);
+  background: #101416;
+}
+.orbit-viewport {
+  position: relative;
+  isolation: isolate;
+  min-height: 170px;
+  height: clamp(170px, calc(100dvh - 325px), 610px);
+  border-radius: var(--radius-tray) var(--radius-tray) 0 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.orbit-viewport canvas {
+  cursor: grab;
+}
+.orbit-viewport canvas:active {
+  cursor: grabbing;
+}
+.orbit-badge,
+.orbit-tools,
+.orbit-hint,
+.orbit-gap {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.orbit-badge,
+.orbit-tools {
+  top: 11px;
+  border-radius: 12px;
+}
+.orbit-badge {
+  left: 11px;
+  height: 34px;
+  padding-inline: 10px;
+  gap: 5px;
+  font-size: 12px;
+  color: #d9e3e4;
+  pointer-events: none;
+}
+.orbit-badge svg {
+  color: var(--route);
+  width: 16px;
+}
+.orbit-yaw {
+  font: var(--sport);
+  font-size: 18px;
+  color: white;
+  min-width: 25px;
+}
+.orbit-tools {
+  right: 10px;
+  gap: 2px;
+  padding: 1px;
+}
+.orbit-tools .icon {
+  width: 36px;
+  height: 35px;
+}
+.orbit-tools .icon.active {
+  color: var(--green);
+  background: var(--accent-tint);
+}
+.orbit-tools svg {
+  width: 17px;
+}
+.orbit-hint,
+.orbit-gap {
+  bottom: 9px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 12px;
+  color: #dfe6e5;
+  padding: 4px 10px;
+  gap: 7px;
+  border-radius: 18px;
+  background: #0b1013bf;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.orbit-gap {
+  color: #ffd595;
+}
+.orbit-hint svg {
+  width: 16px;
+}
+.orbit .transport {
+  height: 60px;
+  padding-inline: 14px;
+}
+.orbit .speed-menu {
+  z-index: 12;
+}
+.orbit-current {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) 1px;
+}
+.orbit-current > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.orbit-current span {
+  color: var(--dim);
+  font-size: 13px;
+}
+.orbit-current b {
+  color: var(--green);
+}
+.orbit .orbit-save {
+  gap: 6px;
+  font-size: 13px;
+  padding: 0 12px;
+  height: 36px;
+}
+.orbit-save svg {
+  width: 17px;
+}
+.angles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 1.6fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #0d1215;
+}
+.angles button {
+  color: var(--dim);
+  height: 34px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 590;
+}
+.angles button[aria-pressed='true'] {
+  background: var(--accent-tint);
+  color: var(--green);
+}
+.angles svg {
+  width: 17px;
+}
+.orbit p.orbit-disclaimer {
+  font-size: 12px;
+  margin: 13px 0 0;
+  line-height: 1.5;
+  color: var(--dim);
+}
+@media (max-width: 840px) {
+  dialog.orbit {
+    width: 100%;
+    max-width: 540px;
+    max-height: calc(100dvh - max(4dvh, env(safe-area-inset-top)));
+    padding: 14px 14px max(17px, env(safe-area-inset-bottom));
+  }
+  .orbit .modal-top {
+    margin-inline: 5px;
+  }
+  .orbit .orbit-viewport {
+    height: clamp(
+      164px,
+      calc(100dvh - 338px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),
+      600px
+    );
+  }
+  .orbit .transport {
+    padding-inline: 9px;
+  }
+  .orbit-current > div {
+    gap: 9px;
+  }
+  .orbit-current {
+    padding: 10px 2px;
+  }
+  .orbit .orbit-save {
+    padding-inline: 10px;
+  }
+  .orbit p.orbit-disclaimer {
+    font-size: 11.5px;
+    text-align: center;
+    margin-top: 11px;
+  }
+}
+@media (max-width: 365px) {
+  dialog.orbit {
+    padding-inline: 9px;
+  }
+  .orbit .orbit-viewport {
+    height: clamp(
+      167px,
+      calc(100dvh - 350px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),
+      408px
+    );
+  }
+  .orbit .transport {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .orbit-current > div {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .orbit-current span {
+    font-size: 12px;
+  }
+  .orbit .orbit-save {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .angles button {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+
+/* A landscape phone keeps the player visible while the details scroll.
+   Keep the same arrangement in an expanded scene and in the spatial view. */
+@media (orientation: landscape) and (max-height: 530px) {
+  .app {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .app:not(.expanded) main {
+    padding: 4px 9px 6px;
+    grid-template-columns: minmax(0, 1fr) clamp(284px, 36vw, 318px);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 9px;
+    overflow: hidden;
+  }
+  .app:not(.expanded) main.play .viewer,
+  .app:not(.expanded) main .viewer {
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    border-radius: 16px;
+  }
+  .app main aside {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .app:not(.expanded) .viewer .transport,
+  .app.expanded .viewer .transport {
+    flex-shrink: 0;
+    height: 53px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .app:not(.expanded) .stage .tools {
+    bottom: 9px;
+    right: 9px;
+  }
+  .app:not(.expanded) .stage :is(.stage-top, .stage-bottom) {
+    inset-inline: 9px;
+  }
+  .app:not(.expanded) .stage-top {
+    top: 9px;
+  }
+  .app:not(.expanded) .stage-bottom {
+    bottom: 9px;
+  }
+  .app.expanded main {
+    padding: 0;
+  }
+  header .new,
+  header .album {
+    height: 38px;
+  }
+  .app header {
+    padding-inline: 12px;
+  }
+  .app header nav button:first-child {
+    display: flex;
+  }
+  .app .library {
+    padding-bottom: 16px;
+  }
+  dialog {
+    max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);
+  }
+  .orbit .sheet-grab {
+    display: none;
+  }
+  dialog.orbit[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(191px, 28vw, 258px);
+    grid-template-rows: auto minmax(72px, 1fr) auto auto;
+    align-items: center;
+    column-gap: 16px;
+    border-radius: 19px;
+    max-width: 100%;
+    max-height: none;
+    width: min(942px, calc(100vw - 18px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    height: calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    margin: calc(9px + env(safe-area-inset-top)) auto auto;
+    padding: 10px 15px 10px 10px;
+  }
+  dialog.orbit .modal-top {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+    margin: 0;
+  }
+  .orbit .space-view {
+    grid-column: 1;
+    grid-row: 1/-1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .orbit .orbit-viewport {
+    flex: 1;
+    height: auto;
+    min-height: 125px;
+  }
+  .orbit .orbit-current {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 3px;
+  }
+  .orbit-current > div {
+    justify-content: space-between;
+  }
+  .orbit .angles {
+    grid-template-columns: 1fr 1.38fr;
+  }
+  .orbit p.orbit-disclaimer {
+    text-align: left;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .orbit .transport {
+    flex-shrink: 0;
+    height: 51px;
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .orbit .orbit-hint {
+    bottom: 6px;
+  }
+  .orbit .orbit-save {
+    width: 100%;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) and (pointer: coarse) {
+  .stage .tools .zoom-button {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) and (max-width: 710px) {
+  .app:not(.expanded) main {
+    grid-template-columns: minmax(0, 1fr) 279px;
+  }
+  .app:not(.expanded) main .viewer .transport {
+    padding-inline: 5px;
+    gap: 3px;
+  }
+}
+@media (min-width: 841px) and (min-height: 531px) {
+  .app:not(.expanded) main {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .app.expanded main {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (min-width: 841px) and (min-height: 531px) and (max-height: 790px) {
+  .app:not(.expanded) main {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 840px) and (orientation: landscape) and (max-height: 530px) {
+  .app .palette button:nth-of-type(n + 3):not(.all),
+  .app .metadata span:first-child:nth-last-child(7),
+  .app .metadata span:first-child:nth-last-child(7) + em {
+    display: none;
+  }
+  .app .metadata {
+    gap: 4px;
+  }
+}
+@media (orientation: landscape) and (max-height: 530px) and (max-width: 630px) {
+  .app:not(.expanded) main .viewer .transport {
+    gap: 1px;
+    padding-inline: 3px;
+  }
+  .app:not(.expanded) .viewer .play-group .icon:not(.play),
+  .app:not(.expanded) .viewer .transport > .icon {
+    width: 27px;
+  }
+  .app:not(.expanded) .viewer .step-counter {
+    font-size: 0;
+    min-width: 24px;
+    padding: 0 3px;
+  }
+  .app:not(.expanded) .viewer .step-counter strong {
+    font-size: 16px;
+  }
+  .app:not(.expanded) .viewer .speed > button {
+    min-width: 30px;
+    padding-inline: 4px;
+  }
+  .app:not(.expanded) .viewer .progress {
+    min-width: 30px;
+  }
+  .app:not(.expanded) .stage .wall-picker {
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  .app:not(.expanded) .wall-picker :is(.sample-label, span.wall-name > svg:first-child) {
+    display: none;
+  }
+  .app:not(.expanded) .stage-bottom .glass {
+    padding: 1px;
+    gap: 0;
+  }
+}
+
+@media (max-width: 840px) and (min-height: 531px) {
+  .app .comparing .duo {
+    padding-block: 8px;
+  }
+  .app .comparing .paired-move {
+    height: 31px;
+  }
+  .comparing .duo-tools {
+    margin-top: 4px;
+  }
+  .app .comparing .narrow-strip {
+    margin-top: 10px;
+  }
+  .app .comparing .session {
+    order: 3;
+  }
+}

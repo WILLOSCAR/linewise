@@ -1,0 +1,678 @@
+/* The wall remains the control surface, even while the model loads. */
+.aim-scan .read-photo {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.aim-scan .read-photo img {
+  filter: brightness(0.86) saturate(0.96);
+}
+.aim-scan .read-photo > * {
+  pointer-events: none;
+}
+.aim-scan .read-photo .sweep {
+  animation: sweep 1.6s cubic-bezier(0.3, 0.1, 0.4, 0.94) infinite;
+}
+.aim-invite,
+.finder-hint {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 550;
+  gap: 7px;
+  line-height: 1.4;
+  color: #f5f6f3;
+}
+.aim-invite {
+  margin-top: 18px;
+}
+.aim-invite svg,
+.finder-hint svg {
+  color: var(--green);
+  width: 17px;
+  height: 17px;
+}
+.finder-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  white-space: nowrap;
+  z-index: 2;
+  translate: -50% 0;
+  padding: 8px 12px;
+  background: #0c1214e6;
+  box-shadow:
+    inset 0 0 0 1px #ffffff22,
+    0 3px 16px #05080b24;
+  border-radius: 22px;
+  animation: rise var(--time-surface) var(--ease-out) both;
+  pointer-events: none;
+}
+.finding > canvas {
+  cursor: crosshair;
+}
+.finding .backdrop {
+  filter: blur(25px) brightness(0.38);
+}
+/* Keep the marker in photo space during a rotation or a browser bar resize.
+   Match object-fit:contain, including the letterbox on either axis. */
+.scan-space {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  container-type: size;
+}
+.scan-anchor {
+  left: calc(50% + var(--dx) * min(100cqw, 100cqh * var(--aspect)));
+  top: calc(50% + var(--dy) * min(100cqh, 100cqw / var(--aspect)));
+}
+.scan-anchor,
+.point-response b {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid var(--mark, var(--green));
+  box-shadow:
+    0 1px 3px #0710159c,
+    inset 0 0 0 1px #040910a6;
+  animation: target-in var(--time-micro) var(--ease-out);
+}
+.scan-anchor:before,
+.point-response b:before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid #ffffffce;
+  mask: conic-gradient(
+    #000 9deg,
+    transparent 9deg 81deg,
+    #000 81deg 99deg,
+    transparent 99deg 171deg,
+    #000 171deg 189deg,
+    transparent 189deg 261deg,
+    #000 261deg 279deg,
+    transparent 279deg 351deg,
+    #000 351deg
+  );
+}
+.scan-anchor i {
+  position: absolute;
+  inset: 14px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #0009;
+}
+.scan-anchor[data-locked='true']:after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  animation: locate 1.05s var(--ease-out) infinite;
+}
+@keyframes target-in {
+  from {
+    scale: 1.4;
+    opacity: 0.45;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes locate {
+  from {
+    scale: 0.88;
+    opacity: 1;
+  }
+  to {
+    scale: 2;
+    opacity: 0;
+  }
+}
+.point-response {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.point-response span {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 590;
+  line-height: 1.15;
+  white-space: nowrap;
+  max-width: 166px;
+  overflow: hidden;
+  height: 35px;
+  padding: 0 12px;
+  background: #070e13f5;
+  border: 1px solid #fff4;
+  box-shadow: 0 3px 19px #03050744;
+  animation: arrive 0.14s var(--ease-out);
+}
+.point-response svg {
+  width: 15px;
+  color: var(--mark);
+  flex-shrink: 0;
+}
+.point-response em {
+  font-style: normal;
+  color: var(--green);
+  font-weight: 600;
+}
+.point-response .sweep-detail {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-rows: 1fr 1fr;
+  gap: 0 8px;
+  height: 58px;
+  width: 177px;
+  max-width: none;
+  border-radius: 18px;
+  padding: 6px 12px 6px 6px;
+}
+.point-response .grip-photo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  grid-row: 1 / 3;
+}
+.point-response strong {
+  grid-column: 2 / -1;
+  font-size: 13px;
+  font-weight: 620;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.point-response small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #bec5c8;
+}
+.point-response .sweep-detail em {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 11px;
+}
+.point-response em svg {
+  width: 10px;
+  color: inherit;
+}
+.point-response ~ .press-meter[data-ready='no'] circle {
+  fill: none;
+  stroke-width: 2;
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.85) translateY(3px);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 370px) {
+  .finder-hint {
+    gap: 4px;
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app .aim-scan .sweep,
+  .finder-hint,
+  .scan-anchor,
+  .scan-anchor:after,
+  .point-response b,
+  .point-response span {
+    animation: none;
+  }
+}
+/* One contact, one actual movement. A compact popover lets the large
+   player keep its location while this independent preview comes to rest. */
+.stage {
+  container-name: wall;
+  container-type: size;
+}
+.stage .grip-card.has-film {
+  padding: 10px;
+  width: min(232px, calc(100% - 16px));
+  max-height: calc(100% - 16px);
+  border-color: #ffffff26;
+  background: #11181bd9;
+}
+.grip-card.has-film .grip-photo {
+  height: 38px;
+  width: 38px;
+}
+.has-film .grip-info {
+  gap: 2px;
+}
+.has-film .grip-actions {
+  padding-top: 3px;
+  margin-top: 6px;
+}
+.has-film .arrivals {
+  margin-top: 4px;
+}
+.micro-film {
+  width: 100%;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.film-play {
+  display: block;
+  flex: 1 0 auto;
+  overflow: hidden;
+  position: relative;
+  height: clamp(122px, 43cqh, 179px);
+  width: 100%;
+  background: #111517;
+  border-radius: 11px;
+  border: 1px solid var(--edge-soft);
+}
+.film-play:active {
+  transform: none;
+}
+.stage .film-play canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.film-hud {
+  display: flex;
+  position: absolute;
+  inset: auto 0 0 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 8px 5px;
+  background: linear-gradient(transparent, #070d10c4);
+  color: #fff;
+  text-shadow: 0 1px 6px #050707;
+  font-size: 11px;
+  font-weight: 650;
+}
+.film-seek {
+  height: 21px;
+  position: relative;
+  width: 100%;
+}
+.film-seek:before {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 10px 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green) var(--passed), #fff3 var(--passed));
+  border-radius: 2px;
+}
+.film-seek:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 7px;
+  left: clamp(3px, var(--passed), 100% - 3px);
+  translate: -50% 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--green);
+  pointer-events: none;
+}
+.film-seek input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+  touch-action: none;
+}
+.film-seek:focus-within {
+  outline: 2px solid var(--green);
+  border-radius: 6px;
+}
+@container wall (height < 355px) {
+  .stage .grip-card.has-film.side-by-side {
+    width: min(388px, calc(100% - 16px));
+    display: grid;
+    grid-template-columns: minmax(113px, 0.95fr) minmax(138px, 1.05fr);
+    align-items: center;
+    column-gap: 10px;
+    padding: 8px;
+  }
+  .grip-card.has-film.side-by-side .micro-film {
+    grid-area: 1/1 / span 5;
+    align-self: stretch;
+    padding-top: 0;
+  }
+  .grip-card.has-film.side-by-side :is(.arrivals, .grip-actions, .row, .siblings) {
+    grid-column: 2;
+    gap: 3px;
+  }
+  .grip-card.has-film.side-by-side .film-play {
+    height: 111px;
+  }
+  .grip-card.has-film.side-by-side .grip-photo {
+    width: 34px;
+    height: 34px;
+  }
+  .grip-card.has-film.side-by-side .grip-info {
+    gap: 1px;
+    flex: 1;
+  }
+  .grip-card.has-film.side-by-side .grip-info b {
+    font-size: 12px;
+  }
+  .grip-card.has-film.side-by-side .grip-info small {
+    font-size: 10px;
+  }
+  .grip-card.has-film.side-by-side .grip-actions button {
+    padding: 0;
+    min-width: 25px;
+  }
+  .grip-card.has-film.side-by-side .arrivals button {
+    padding: 0 4px;
+    font-size: 11px;
+  }
+}
+.stage .grip-card.snug {
+  padding: 8px;
+}
+.grip-card.snug .row {
+  gap: 6px;
+}
+.grip-card.snug .grip-photo {
+  height: 32px;
+  width: 32px;
+}
+.grip-card.snug .grip-info {
+  gap: 2px;
+}
+.grip-card.snug .grip-info b {
+  font-size: 13px;
+}
+.grip-card.snug .grip-info small {
+  font-size: 10px;
+}
+.grip-card.snug .grip-actions button {
+  min-width: 26px;
+  padding-inline: 0;
+  height: 35px;
+}
+.grip-card.snug .grip-actions button:not(.icon) {
+  flex: 1.36;
+}
+.grip-card.mini .grip-photo {
+  display: none;
+}
+.grip-card.mini .grip-actions button {
+  font-size: 11px;
+}
+.grip-card.mini .arrivals button {
+  padding: 0 6px;
+}
+@container wall (height < 355px) {
+  .stage .grip-card.has-film:not(.side-by-side) {
+    padding: 7px;
+  }
+  .grip-card.has-film:not(.side-by-side) .film-play {
+    height: clamp(100px, 100cqh - 180px, 159px);
+  }
+  .grip-card.has-film:not(.side-by-side) .micro-film {
+    padding-top: 4px;
+  }
+  .grip-card.has-film:not(.side-by-side) .grip-info small {
+    display: none;
+  }
+  .grip-card.has-film:not(.side-by-side) .grip-photo {
+    width: 26px;
+    height: 26px;
+  }
+  .grip-card.has-film:not(.side-by-side) .icon {
+    height: 30px;
+    margin-block: 0;
+  }
+  .grip-card.has-film:not(.side-by-side) .arrivals {
+    margin-top: 0;
+  }
+  .grip-card.has-film:not(.side-by-side) .grip-actions {
+    margin-top: 4px;
+    padding: 0;
+  }
+  .grip-card.has-film:not(.side-by-side) .grip-actions button {
+    height: 32px;
+  }
+}
+/* On a short screen the last row is scrollable. Show a compact affordance. */
+.stage .grip-card {
+  scrollbar-width: thin;
+  scrollbar-color: #9ca69c42 transparent;
+  overscroll-behavior: contain;
+}
+.stage .grip-card::-webkit-scrollbar {
+  width: 3px;
+}
+.stage .grip-card::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #d8e5d549;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .press-meter circle {
+    animation: none;
+  }
+}
+
+.cue-trigger {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.app .tabs button.cue-trigger[aria-expanded='true'] {
+  color: var(--green);
+}
+.app .cue-trigger[aria-expanded='true'] svg {
+  color: inherit;
+}
+.cue-rail.glass {
+  position: fixed;
+  z-index: 12;
+  display: grid;
+  gap: 10px;
+  translate: 0 -100%;
+  transform-origin: 50% bottom;
+  padding: 13px 10px 10px;
+  border-radius: 19px;
+  background: #11181bf5;
+  border: 1px solid #def2e629;
+  box-shadow:
+    0 12px 42px #0008,
+    0 1px 1px #ffffff0a inset;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+}
+.cue-rail.below {
+  translate: 0;
+  transform-origin: 50% top;
+}
+.cue-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  padding: 0 4px;
+  min-height: 20px;
+}
+.cue-head svg {
+  color: var(--green);
+}
+.cue-head span {
+  font-size: 11px;
+  color: #c5c9c7;
+  margin-left: auto;
+}
+.cue-rail:has(.aiming) .cue-head span {
+  color: var(--green);
+}
+.cue-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.cue-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 62px;
+  background: #ffffff0d;
+  gap: 6px;
+  font-size: 13px;
+  border: 1px solid #ffffff08;
+  transition:
+    background var(--time-micro),
+    color var(--time-micro),
+    transform var(--time-micro) var(--ease-out);
+  border-radius: 11px;
+}
+.cue-options button svg {
+  stroke-width: 1.7;
+}
+.cue-options button:is(.aiming, :hover, :focus-visible):not(:disabled) {
+  background: var(--green);
+  color: #101412;
+  transform: translateY(-3px);
+}
+.cue-options button:disabled {
+  color: var(--green);
+  opacity: 0.6;
+}
+.cue-options button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+@container wall (height < 246px) {
+  .stage .grip-card.has-film:not(.side-by-side) {
+    padding: 6px;
+  }
+  .grip-card.has-film:not(.side-by-side) .row {
+    position: absolute;
+    z-index: 1;
+    inset: 6px 6px auto;
+    gap: 0;
+    pointer-events: none;
+    background: linear-gradient(#07090caa, transparent);
+    border-radius: 10px 10px 0 0;
+  }
+  .grip-card.has-film:not(.side-by-side) .row > .icon {
+    pointer-events: auto;
+    margin: 0 0 0 auto;
+  }
+  .grip-card.has-film:not(.side-by-side) .grip-photo {
+    display: none;
+  }
+  .grip-card.has-film:not(.side-by-side) .grip-info b {
+    font-size: 11px;
+    padding-left: 7px;
+    text-shadow: 0 1px 3px #050608;
+  }
+  .grip-card.has-film:not(.side-by-side) .micro-film {
+    padding: 0;
+  }
+  .grip-card.has-film:not(.side-by-side) .film-play {
+    height: clamp(80px, 100cqh - 120px, 115px);
+  }
+}
+@container wall (height < 230px) {
+  .grip-card.has-film.side-by-side .film-play {
+    height: 94px;
+  }
+}
+
+/* The action card is a scrubber for only the current move. */
+.phases {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.phases button {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+}
+.phases:before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: var(--u);
+  width: 5px;
+  height: 5px;
+  translate: -50% 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--green);
+  pointer-events: none;
+  transition: scale var(--time-micro) var(--ease-out);
+}
+.phases.sliding:before {
+  scale: 1.55;
+  box-shadow: 0 0 0 3px #c5fb5e30;
+}
+.phases.sliding button {
+  cursor: grabbing;
+}
+p:has(+ .phases.sliding) {
+  visibility: hidden;
+}
+.phases .phase-tip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 16px;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 5px);
+  color: #f6f7f8;
+  font-size: 12px;
+  font-weight: 560;
+}
+.phases .phase-tip span {
+  min-width: 37px;
+}
+.phases .phase-tip i {
+  flex: 1;
+  height: 6px;
+  background: linear-gradient(90deg, var(--green) var(--u), #78837f64 var(--u));
+  mask: repeating-linear-gradient(to right, black 0 2px, transparent 2px 6px);
+}
+.phases .phase-tip strong {
+  color: var(--green);
+  font-size: 12px;
+  text-align: right;
+  min-width: 35px;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .phases:before {
+    transition: none;
+  }
+}

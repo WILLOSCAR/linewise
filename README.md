@@ -4,6 +4,22 @@ LineWise is a local-first bouldering companion for Apple Watch and iPhone. The W
 
 The repository now contains an end-to-end implementation foundation. P0 remains manual-first: AI and deterministic analysis can suggest, but they cannot silently rewrite confirmed user history.
 
+## Try the Linewise photo demo
+
+[产品梳理和范围](docs/linewise_studio_demo.md) · [交互原型和选型](docs/linewise_interaction_design.md) · [中文上手](Apps/Studio/README.md) · [实测和边界](docs/linewise_demo_acceptance.md) · [模型评测与复现](Apps/Studio/vision/README.md)
+
+Start the local app with Node 22.18+. The build also creates a standalone `Apps/Studio/dist/Linewise.html` for offline use.
+
+```sh
+cd Apps/Studio
+npm ci
+npm start
+```
+
+Open [Linewise on this Mac](http://127.0.0.1:4177/). Camera capture, hold segmentation, color and tape grouping, manual corrections, contact-by-contact animation, interactive 3D, overlaid A/B comparison, editable Beta, attempts, backup and video export run in the browser. The model, runtime and four real wall photos are bundled. There is no inference server. The gallery is local to a browser origin. Choose **相册** or **拍摄**, then tap a hold while the photo is being read or on the first overview. A matched line starts playing immediately. Hold and slide across outlines to choose between overlapping lines. In playback, tap a hold for a close-up, scrub the three phases of one move, tap **3D** to rotate it, or use **对比 Beta** to try a different sequence. Long-press **我的 Beta** and slide to attach a note to that step. 3D depth is illustrative. Plan suggestions never count as real attempts.
+
+Build this file before building the iPhone target to add the 岩墙 tab on iOS 17+. A deliberate one-way copy transfers a suggested plan to a native RouteCard. The web gallery, personal notes and real attempt records stay separate. Earlier iOS versions and builds without the bundled page keep the original journal.
+
 ## Implemented Product Surface
 
 ### Manual P0 loop
@@ -56,7 +72,7 @@ The repository now contains an end-to-end implementation foundation. P0 remains 
 
 - SwiftUI Watch capture/rest surface and iPhone experience/review/rehearsal surfaces.
 - Explicit Health recording enablement and HealthKit/WatchConnectivity unavailable, denied, pending, and failure states.
-- Manual capture, review, and physiology remain the default surface; route intelligence is a user-opened optional workspace.
+- The journal retains manual capture, review and physiology. Bundled photo-demo builds open the wall reader first.
 - Dynamic Type, VoiceOver labels, and text-plus-symbol status treatment in the main experience flow.
 
 ## Repository Layout
@@ -67,7 +83,8 @@ The repository now contains an end-to-end implementation foundation. P0 remains 
 | `Sources/LineWiseApplication/` | App coordinators, durable experience archive, rehearsal orchestration, and opt-in field evidence |
 | `Sources/LineWiseAppleAdapters/` | HealthKit, WatchConnectivity, Apple runtime, media library, and SwiftUI surfaces |
 | `Sources/LineWiseAIAdapters/` | Replaceable HTTP model adapters and media-aware request boundary |
-| `Apps/` | iPhone and watchOS app entry points, entitlements, and property lists |
+| `Apps/iPhone/`, `Apps/Watch/` | App entry points, entitlements, and property lists |
+| `Apps/Studio/` | Offline photo reader, movement planner, renderer, tests and vision training code |
 | `LineWise.xcodeproj/` | iPhone plus single-target watchOS companion project and shared schemes |
 | `Specs/` | Executable public-interface behavior specifications |
 | `Sources/LineWiseDemo/` | End-to-end command-line scenario |
@@ -96,7 +113,7 @@ scripts/run-specs.sh release     # all four suites, Debug + Release, plus the de
 scripts/verify-apple-surfaces.sh # the four Apple compile stages in Section below
 ```
 
-The current executable-spec baseline is 241 passing behaviors in both Debug and Release: Domain 118, Application 51, Apple adapters 55, and AI adapters 17. The command-line demo additionally exercises a two-visit manual-to-learning loop.
+The current executable-spec baseline is 244 passing behaviors in both Debug and Release (Domain 118, Application 51, Apple adapters 58, AI adapters 17). Passing an exported WebKit plan in `LINEWISE_TEST_STUDIO_PLAN` adds a 59th Apple adapter case, for 245 behaviors in each configuration. The command-line demo exercises a two-visit manual-to-learning loop.
 
 Each suite derives its reported total from the specifications it actually ran, so removing one lowers the count. That is deliberate: the Apple and AI runners previously printed a fixed block of `PASS:` lines and summed hardcoded per-suite integers, which made a green suite unfalsifiable.
 
@@ -124,7 +141,7 @@ swift build --triple x86_64-apple-ios18.0-macabi \
   -Xswiftc -I -Xswiftc "$SDK/System/iOSSupport/usr/lib/swift"
 ```
 
-Prefer `scripts/verify-apple-surfaces.sh`, which runs this plus two stages for code no triple here can reach: it forces the `#if os(watchOS)` branches active and builds them for macOS, and type-checks the HealthKit recorder against Catalyst. Run it before claiming an Apple-surface change is verified; plain `swift build` will not catch an error in any of it.
+Prefer `scripts/verify-apple-surfaces.sh`, which also type-checks the iPhone entry point and runs two stages for code no triple here can reach. In particular, it forces the `#if os(watchOS)` branches active and builds them for macOS, and type-checks the HealthKit recorder against Catalyst. Run it before claiming an Apple-surface change is verified; plain `swift build` will not catch an error in any of it.
 
 Two APIs the recorder needs — `HKWorkoutSession.init(healthStore:configuration:)` and `associatedWorkoutBuilder()` — are `API_UNAVAILABLE(macCatalyst)`, so creating a workout session is compiled only by a real watchOS SDK. Everything else in that file is verified. All runtime behaviour, and the whole platform gate, still closes only on signed devices.
 

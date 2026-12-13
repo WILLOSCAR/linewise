@@ -30,6 +30,7 @@ struct LineWiseAppleAdaptersSpecRunner {
     specifications += persistentBootstrapSpecifications()
     specifications += appleRuntimeSpecifications()
     specifications += experienceSurfaceSpecifications()
+    specifications += studioSpecifications()
     specifications += learningExperienceSurfaceSpecifications()
     specifications += routeMediaLibrarySpecifications()
     specifications += workoutSummaryBuildingSpecifications()

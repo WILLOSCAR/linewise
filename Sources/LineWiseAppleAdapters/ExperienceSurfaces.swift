@@ -567,6 +567,42 @@
     }
 
     @discardableResult
+    public func importStudioPlan(_ data: Data) -> Bool {
+      guard data.count <= 512_000,
+        let plan = try? JSONDecoder().decode(StudioPlan.self, from: data),
+        let engine = try? plan.makeEngine()
+      else { return rejectValidation("无法读取这份线路预演，请核对岩点和动作。") }
+
+      if projection.rehearsals.contains(where: { $0.rehearsal.id == engine.rehearsal.id }) {
+        issue = nil
+        return true
+      }
+      // A plan may be for a later visit. Creating a new card must not
+      // select it as the target of the next Watch or phone Attempt.
+      if !projection.capture.routeCards.contains(where: { $0.id == plan.routeID }) {
+        guard performCapture(
+          .createRoute(
+            actionID: makeActionID("import-studio-route"), routeCardID: plan.routeID, label: plan.name,
+            availability: .present, occurredAt: now, source: .iPhone
+          )
+        ) else { return false }
+      }
+      do {
+        let outcome = try coordinator.attachRehearsal(
+          engine, routeCardID: plan.routeID, routeReadProvenance: plan.provenance
+        )
+        syncProjection()
+        guard outcome == .accepted else { return rejectValidation("无法将预演加入训练日志。") }
+        issue = nil
+        return true
+      } catch {
+        issue = .persistence("无法保存预演，可稍后重试。")
+        syncProjection()
+        return false
+      }
+    }
+
+    @discardableResult
     public func createManualRehearsalStarter(
       routeCardID: RouteCardID,
       plannedVisitID: GymVisitID? = nil,

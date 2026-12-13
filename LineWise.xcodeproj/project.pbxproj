@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A00200000000000000000001 /* dist in Resources */ = {isa = PBXBuildFile; fileRef = B00200000000000000000001 /* dist */; };
 		A10000000000000000000001 /* LineWisePhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* LineWisePhoneApp.swift */; };
 		A10000000000000000000002 /* LineWiseWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* LineWiseWatchApp.swift */; };
 		A10000000000000000000003 /* LineWiseAppleAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = Q10000000000000000000001 /* LineWiseAppleAdapters */; };
@@ -42,6 +43,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B00200000000000000000001 /* dist */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Studio/dist; sourceTree = "<group>"; };
 		B10000000000000000000001 /* LineWisePhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineWisePhoneApp.swift; sourceTree = "<group>"; };
 		B10000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B10000000000000000000003 /* LineWisePhone.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LineWisePhone.entitlements; sourceTree = "<group>"; };
@@ -86,6 +88,7 @@
 		B20000000000000000000002 /* Apps */ = {
 			isa = PBXGroup;
 			children = (
+				B00200000000000000000001 /* dist */,
 				B20000000000000000000003 /* iPhone */,
 				B20000000000000000000004 /* Watch */,
 			);
@@ -215,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A00200000000000000000001 /* dist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

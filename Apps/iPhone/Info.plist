@@ -9,9 +9,9 @@
   <key>NSHealthUpdateUsageDescription</key>
   <string>LineWise saves a climbing workout only when you explicitly start one.</string>
   <key>NSCameraUsageDescription</key>
-  <string>LineWise uses the camera only when you choose to capture a private route photo.</string>
+  <string>拍摄岩墙照片，用于本机识别岩点、阅读线路和预演动作。</string>
   <key>NSPhotoLibraryUsageDescription</key>
-  <string>LineWise imports only the route photo you explicitly select for your private climbing record.</string>
+  <string>选择岩墙照片，用于识别岩点和保存个人线路记录。</string>
   <key>LineWiseRouteReadEndpoint</key>
   <string>$(LINEWISE_ROUTE_READ_ENDPOINT)</string>
   <key>LineWiseRouteReadProvider</key>
